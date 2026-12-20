@@ -126,21 +126,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
-          node-version: '20'
+          node-version: '24'
           registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
 
+      # 使用 npm Trusted Publishing (GitHub OIDC)，不再依赖会过期的 NPM_TOKEN。
+      # 需在 npmjs.com 该包的 Settings → Trusted Publisher 配置本仓库与 release.yml。
       - name: Publish to npm
         working-directory: npx
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           VERSION: ${{ github.ref_name }}
         run: |
-          if [ -z "$NODE_AUTH_TOKEN" ]; then
-            echo "::error::NPM_TOKEN secret is not set — add it under Settings → Secrets and variables → Actions, then re-run this job."
-            exit 1
-          fi
           npm_version="${VERSION#v}"
           npm version "$npm_version" --no-git-tag-version --allow-same-version
           npm publish --access public --provenance
