@@ -122,11 +122,9 @@ func (s *MacOSSender) tryTerminalNotifier(ctx context.Context, msg Message) bool
 		}
 	}
 
-	// 图标按 agent 选择：优先 agentlogo 专属 logo，回退到 agent-notify.png，都没有则跳过
-	if icon := AgentLogoPath(msg.Agent); icon != "" {
-		args = append(args, "-appIcon", icon)
-	}
-
+	// terminal-notifier 3.x（UNUserNotificationCenter 实现）移除了 -appIcon：
+	// macOS 公开 API 无法为单条通知指定图标，图标固定来自发送方 bundle。
+	// 这里不再传 -appIcon，避免 3.x 每次输出 warning 且无效。
 	// terminal-notifier returns 0 on success, non-zero on failure
 	return s.run(ctx, exe, args...) == nil
 }

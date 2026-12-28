@@ -100,6 +100,8 @@ agent-notify send --channel ntfy --agent omp --title "构建结果" --message "�
 | Linux | amd64 / arm64 | ✅ |
 | Windows | amd64 / arm64 | ✅ |
 
+macOS 需 10.14 及以上（内置的 terminal-notifier 3.x 通知助手要求）。
+
 ### 点击聚焦（Click-to-Focus）
 
 系统通知可点击——点击后会跳回运行 agent 的终端 / 窗口。各平台行为不同：

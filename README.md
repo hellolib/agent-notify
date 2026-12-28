@@ -105,6 +105,8 @@ Notes:
 | Linux | amd64 / arm64 | ✅ |
 | Windows | amd64 / arm64 | ✅ |
 
+macOS requires 10.14 or later (the bundled terminal-notifier 3.x notify helper).
+
 ### Click-to-Focus
 
 System notifications are clickable — clicking one brings you back to the terminal / window where the agent is running. Behavior differs by platform:

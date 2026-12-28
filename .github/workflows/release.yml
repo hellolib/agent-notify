@@ -68,7 +68,7 @@ jobs:
           cp assist/agent-notify.png agent-notify.png
           # macOS: 将预置的 terminal-notifier.app 打包进压缩包，用户下载 agent-notify 时一并获得
           if [ "${{ matrix.goos }}" = "darwin" ]; then
-            unzip -o -q thirdparty/helper/mac/terminal-notifier-2.0.0.zip -d .
+            unzip -o -q thirdparty/helper/mac/terminal-notifier-3.1.0.zip -d .
             cp "thirdparty/helper/mac/mac-focus-helper-${{ matrix.goarch }}" mac-focus-helper
             tar -czvf "${archive_name}" "${binary_name}" terminal-notifier.app mac-focus-helper agentlogo agent-notify.png
           elif [ "${{ matrix.goos }}" = "windows" ]; then

@@ -316,7 +316,9 @@ func sliceContainsPair(args []string, flag, val string) bool {
 	return false
 }
 
-func TestMacOSSenderAppIconUsesAgentLogoPath(t *testing.T) {
+func TestMacOSSenderNeverPassesAppIcon(t *testing.T) {
+	// terminal-notifier 3.x 移除了 -appIcon（公开 API 无法为单条通知设置图标），
+	// 传了只会输出 warning，因此任何情况下都不应出现该参数。
 	tmpDir := t.TempDir()
 	agentlogoDir := filepath.Join(tmpDir, ".agent-notify", "agentlogo")
 	if err := os.MkdirAll(agentlogoDir, 0o755); err != nil {
@@ -325,9 +327,6 @@ func TestMacOSSenderAppIconUsesAgentLogoPath(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(agentlogoDir, "claude.png"), []byte("fake"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-
-	// Windows 上 os.UserHomeDir() 读 %USERPROFILE%，Unix 读 $HOME；同时设置两者，
-	// 让 AgentLogoPath 在三平台 CI 上都解析到 tmpDir。
 	t.Setenv("HOME", tmpDir)
 	t.Setenv("USERPROFILE", tmpDir)
 
@@ -342,71 +341,10 @@ func TestMacOSSenderAppIconUsesAgentLogoPath(t *testing.T) {
 	if err := sender.Send(context.Background(), Message{Agent: "claude_code", Title: "T", Body: "B"}); err != nil {
 		t.Fatalf("Send() error = %v", err)
 	}
-
-	wantIcon := filepath.Join(tmpDir, ".agent-notify", "agentlogo", "claude.png")
-	if !sliceContainsPair(gotArgs, "-appIcon", wantIcon) {
-		t.Fatalf("args = %#v, want -appIcon %q", gotArgs, wantIcon)
-	}
-}
-
-func TestMacOSSenderAppIconOmittedWhenNoLogo(t *testing.T) {
-	tmpDir := t.TempDir()
-
-	// Windows 上 os.UserHomeDir() 读 %USERPROFILE%，Unix 读 $HOME；同时设置两者，
-	// 让 AgentLogoPath 在三平台 CI 上都解析到 tmpDir。
-	t.Setenv("HOME", tmpDir)
-	t.Setenv("USERPROFILE", tmpDir)
-
-	var gotArgs []string
-	sender := NewMacOSSenderWithResolver(func(_ context.Context, name string, args ...string) error {
-		if name == mockExe {
-			gotArgs = args
-		}
-		return nil
-	}, true, "app", mockResolver)
-
-	if err := sender.Send(context.Background(), Message{Agent: "claude_code", Title: "T", Body: "B"}); err != nil {
-		t.Fatalf("Send() error = %v", err)
-	}
-
-	// 无 agent logo 也无 fallback → 不应出现 -appIcon 参数
 	for _, a := range gotArgs {
 		if a == "-appIcon" {
-			t.Fatalf("args = %#v, unexpected -appIcon when no logo found", gotArgs)
+			t.Fatalf("args = %#v, unexpected -appIcon", gotArgs)
 		}
-	}
-}
-
-func TestMacOSSenderAppIconForCodex(t *testing.T) {
-	tmpDir := t.TempDir()
-	agentlogoDir := filepath.Join(tmpDir, ".agent-notify", "agentlogo")
-	if err := os.MkdirAll(agentlogoDir, 0o755); err != nil {
-		t.Fatal(err)
-	}
-	if err := os.WriteFile(filepath.Join(agentlogoDir, "openai.png"), []byte("fake"), 0o644); err != nil {
-		t.Fatal(err)
-	}
-
-	// Windows 上 os.UserHomeDir() 读 %USERPROFILE%，Unix 读 $HOME；同时设置两者，
-	// 让 AgentLogoPath 在三平台 CI 上都解析到 tmpDir。
-	t.Setenv("HOME", tmpDir)
-	t.Setenv("USERPROFILE", tmpDir)
-
-	var gotArgs []string
-	sender := NewMacOSSenderWithResolver(func(_ context.Context, name string, args ...string) error {
-		if name == mockExe {
-			gotArgs = args
-		}
-		return nil
-	}, true, "app", mockResolver)
-
-	if err := sender.Send(context.Background(), Message{Agent: "codex", Title: "T", Body: "B"}); err != nil {
-		t.Fatalf("Send() error = %v", err)
-	}
-
-	wantIcon := filepath.Join(tmpDir, ".agent-notify", "agentlogo", "openai.png")
-	if !sliceContainsPair(gotArgs, "-appIcon", wantIcon) {
-		t.Fatalf("args = %#v, want -appIcon %q", gotArgs, wantIcon)
 	}
 }
 

@@ -12,7 +12,7 @@ const {
   adHocSign,
 } = require('../lib/notifier');
 
-const REAL_ZIP = path.join(__dirname, '..', '..', 'thirdparty', 'helper', 'mac', 'terminal-notifier-2.0.0.zip');
+const REAL_ZIP = path.join(__dirname, '..', '..', 'thirdparty', 'helper', 'mac', 'terminal-notifier-3.1.0.zip');
 
 test('NOTIFIER_BUNDLE is terminal-notifier.app', () => {
   assert.equal(NOTIFIER_BUNDLE, 'terminal-notifier.app');
