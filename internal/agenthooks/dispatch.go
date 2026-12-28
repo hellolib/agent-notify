@@ -180,6 +180,9 @@ func buildSenders(cfg config.Config, msg notify.Message) []notify.Sender {
 	if notifyCfg.Channels.Slack.Enabled && notifyCfg.Channels.Slack.WebhookURL != "" {
 		senders = append(senders, notify.NewSlackSender(notifyCfg.Channels.Slack.WebhookURL))
 	}
+	if ch := notifyCfg.Channels.WxPusher; ch.Enabled && ch.SPT != "" {
+		senders = append(senders, notify.NewWxPusherSender(ch.SPT))
+	}
 
 	return senders
 }

@@ -261,3 +261,21 @@ func TestBuildSendersRespectsAntigravityEventFilter(t *testing.T) {
 		t.Fatalf("buildSenders(antigravity, run_completed) returned %d senders, want 0", len(senders))
 	}
 }
+
+func TestWxPusherSubscription(t *testing.T) {
+	cfg := config.Default()
+	cfg.Notify.Codex.Events = []string{"run_failed"}
+	msg := notify.Message{Agent: "codex", Event: "run_failed"}
+	if len(buildSenders(cfg, msg)) != 0 {
+		t.Fatal("enabled by default")
+	}
+	cfg.Notify.Codex.Channels.WxPusher = config.WxPusherChannelConfig{Enabled: true, SPT: "SPT_example"}
+	senders := buildSenders(cfg, msg)
+	if len(senders) != 1 || senders[0].Name() != "wxpusher" {
+		t.Fatal("missing sender")
+	}
+	msg.Event = "run_completed"
+	if len(buildSenders(cfg, msg)) != 0 {
+		t.Fatal("event filter ignored")
+	}
+}

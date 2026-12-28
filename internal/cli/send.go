@@ -81,7 +81,7 @@ func newSendCmd(ctx context.Context, streams Streams) *cobra.Command {
 		},
 	}
 
-	cmd.Flags().StringVarP(&channel, "channel", "c", "", "channel: system, feishu, wechat, wechat-work, dingtalk, bark, ntfy, slack")
+	cmd.Flags().StringVarP(&channel, "channel", "c", "", "channel: system, feishu, wechat, wechat-work, dingtalk, bark, ntfy, slack, wxpusher")
 	cmd.Flags().StringVarP(&agent, "agent", "a", "omp", "agent configuration: claude, codex, zcode, grok, droid, opencode, omp, dsh, antigravity")
 	cmd.Flags().StringVar(&title, "title", "Agent Notify", "message title")
 	cmd.Flags().StringVar(&event, "event", "manual", "event style: manual, permission_required, input_required, run_completed, run_failed")
@@ -131,13 +131,19 @@ func newConfiguredSender(cfg config.Config, agent, channel string) (notify.Sende
 			return nil, fmt.Errorf("ntfy topic is not configured for agent %s", normalizeSendAgent(agent))
 		}
 		return notify.NewNtfySender(notifyCfg.Channels.Ntfy.TopicURL), nil
+	case "wxpusher":
+		spt := notifyCfg.Channels.WxPusher.SPT
+		if spt == "" {
+			return nil, fmt.Errorf("wxpusher SPT is not configured for agent %s", normalizeSendAgent(agent))
+		}
+		return notify.NewWxPusherTextSender(spt), nil
 	case "slack":
 		if strings.TrimSpace(notifyCfg.Channels.Slack.WebhookURL) == "" {
 			return nil, fmt.Errorf("slack webhook is not configured for agent %s", normalizeSendAgent(agent))
 		}
 		return notify.NewSlackSender(notifyCfg.Channels.Slack.WebhookURL), nil
 	default:
-		return nil, fmt.Errorf("unsupported channel %q; choose system, feishu, wechat, wechat-work, dingtalk, bark, ntfy, or slack", channel)
+		return nil, fmt.Errorf("unsupported channel %q; choose system, feishu, wechat, wechat-work, dingtalk, bark, ntfy, slack, or wxpusher", channel)
 	}
 }
 

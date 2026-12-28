@@ -24,6 +24,7 @@ type Prompter interface {
 	MultiSelect(message string, options []PromptOption, defaults []string) ([]string, error)
 	Confirm(message string, defaultValue bool) (bool, error)
 	Input(message, defaultValue string) (string, error)
+	Password(message string) (string, error)
 }
 
 var newPrompter = func(streams Streams) (Prompter, error) {
@@ -160,6 +161,17 @@ func (p *surveyPrompter) Input(message, defaultValue string) (string, error) {
 		return "", err
 	}
 	return answer, nil
+}
+
+func (p *surveyPrompter) Password(message string) (string, error) {
+	var value string
+	if err := survey.AskOne(&survey.Password{Message: message}, &value, p.askOpts()...); err != nil {
+		if errors.Is(err, terminal.InterruptErr) {
+			return "", ErrCancelled
+		}
+		return "", err
+	}
+	return value, nil
 }
 
 func (p *surveyPrompter) askOpts() []survey.AskOpt {

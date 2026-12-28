@@ -26,6 +26,7 @@ var RemoteFreezeChannels = []string{
 	"bark",
 	"ntfy",
 	"slack",
+	"wxpusher",
 }
 
 // DefaultFreezeChannels 保留别名，兼容旧引用；语义见 RemoteFreezeChannels。

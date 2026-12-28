@@ -53,6 +53,10 @@ func (cp *cliPrompter) Input(message, defaultValue string) (string, error) {
 	return cp.p.Input(message, defaultValue)
 }
 
+func (cp *cliPrompter) Password(message string) (string, error) {
+	return cp.p.Password(message)
+}
+
 // cliOutputWriter adapts Streams to setup/doctor OutputWriter
 type cliOutputWriter struct {
 	streams Streams
@@ -393,7 +397,7 @@ func printCurrentNotifyConfig(streams Streams) error {
 	fmt.Fprintln(streams.Stdout, i18n.T("view.separator"))
 	fmt.Fprintln(streams.Stdout, i18n.T("view.header"))
 	fmt.Fprintln(streams.Stdout, i18n.T("view.separator"))
-	// Columns: Feishu | System | WeChat | WeCom | DingTalk | Bark | Ntfy | Slack
+	// Columns: Feishu | System | WeChat | WeCom | DingTalk | Bark | Ntfy | Slack | WxPusher
 	fmt.Fprintf(streams.Stdout, i18n.T("view.row_format")+"\n", "Claude Code",
 		statusIcon(cfg.Notify.ClaudeCode.Channels.Feishu.Enabled),
 		statusIcon(cfg.Notify.ClaudeCode.Channels.System.Enabled),
@@ -402,7 +406,8 @@ func printCurrentNotifyConfig(streams Streams) error {
 		statusIcon(cfg.Notify.ClaudeCode.Channels.DingTalk.Enabled),
 		statusIcon(cfg.Notify.ClaudeCode.Channels.Bark.Enabled),
 		statusIcon(cfg.Notify.ClaudeCode.Channels.Ntfy.Enabled),
-		statusIcon(cfg.Notify.ClaudeCode.Channels.Slack.Enabled))
+		statusIcon(cfg.Notify.ClaudeCode.Channels.Slack.Enabled),
+		statusIcon(cfg.Notify.ClaudeCode.Channels.WxPusher.Enabled))
 	fmt.Fprintf(streams.Stdout, i18n.T("view.row_format")+"\n", "Codex",
 		statusIcon(cfg.Notify.Codex.Channels.Feishu.Enabled),
 		statusIcon(cfg.Notify.Codex.Channels.System.Enabled),
@@ -411,7 +416,8 @@ func printCurrentNotifyConfig(streams Streams) error {
 		statusIcon(cfg.Notify.Codex.Channels.DingTalk.Enabled),
 		statusIcon(cfg.Notify.Codex.Channels.Bark.Enabled),
 		statusIcon(cfg.Notify.Codex.Channels.Ntfy.Enabled),
-		statusIcon(cfg.Notify.Codex.Channels.Slack.Enabled))
+		statusIcon(cfg.Notify.Codex.Channels.Slack.Enabled),
+		statusIcon(cfg.Notify.Codex.Channels.WxPusher.Enabled))
 	fmt.Fprintf(streams.Stdout, i18n.T("view.row_format")+"\n", "ZCode",
 		statusIcon(cfg.Notify.ZCode.Channels.Feishu.Enabled),
 		statusIcon(cfg.Notify.ZCode.Channels.System.Enabled),
@@ -420,7 +426,8 @@ func printCurrentNotifyConfig(streams Streams) error {
 		statusIcon(cfg.Notify.ZCode.Channels.DingTalk.Enabled),
 		statusIcon(cfg.Notify.ZCode.Channels.Bark.Enabled),
 		statusIcon(cfg.Notify.ZCode.Channels.Ntfy.Enabled),
-		statusIcon(cfg.Notify.ZCode.Channels.Slack.Enabled))
+		statusIcon(cfg.Notify.ZCode.Channels.Slack.Enabled),
+		statusIcon(cfg.Notify.ZCode.Channels.WxPusher.Enabled))
 	fmt.Fprintf(streams.Stdout, i18n.T("view.row_format")+"\n", "Grok",
 		statusIcon(cfg.Notify.Grok.Channels.Feishu.Enabled),
 		statusIcon(cfg.Notify.Grok.Channels.System.Enabled),
@@ -429,7 +436,8 @@ func printCurrentNotifyConfig(streams Streams) error {
 		statusIcon(cfg.Notify.Grok.Channels.DingTalk.Enabled),
 		statusIcon(cfg.Notify.Grok.Channels.Bark.Enabled),
 		statusIcon(cfg.Notify.Grok.Channels.Ntfy.Enabled),
-		statusIcon(cfg.Notify.Grok.Channels.Slack.Enabled))
+		statusIcon(cfg.Notify.Grok.Channels.Slack.Enabled),
+		statusIcon(cfg.Notify.Grok.Channels.WxPusher.Enabled))
 	fmt.Fprintf(streams.Stdout, i18n.T("view.row_format")+"\n", "Droid",
 		statusIcon(cfg.Notify.Droid.Channels.Feishu.Enabled),
 		statusIcon(cfg.Notify.Droid.Channels.System.Enabled),
@@ -438,7 +446,8 @@ func printCurrentNotifyConfig(streams Streams) error {
 		statusIcon(cfg.Notify.Droid.Channels.DingTalk.Enabled),
 		statusIcon(cfg.Notify.Droid.Channels.Bark.Enabled),
 		statusIcon(cfg.Notify.Droid.Channels.Ntfy.Enabled),
-		statusIcon(cfg.Notify.Droid.Channels.Slack.Enabled))
+		statusIcon(cfg.Notify.Droid.Channels.Slack.Enabled),
+		statusIcon(cfg.Notify.Droid.Channels.WxPusher.Enabled))
 	fmt.Fprintf(streams.Stdout, i18n.T("view.row_format")+"\n", "OpenCode",
 		statusIcon(cfg.Notify.OpenCode.Channels.Feishu.Enabled),
 		statusIcon(cfg.Notify.OpenCode.Channels.System.Enabled),
@@ -447,7 +456,8 @@ func printCurrentNotifyConfig(streams Streams) error {
 		statusIcon(cfg.Notify.OpenCode.Channels.DingTalk.Enabled),
 		statusIcon(cfg.Notify.OpenCode.Channels.Bark.Enabled),
 		statusIcon(cfg.Notify.OpenCode.Channels.Ntfy.Enabled),
-		statusIcon(cfg.Notify.OpenCode.Channels.Slack.Enabled))
+		statusIcon(cfg.Notify.OpenCode.Channels.Slack.Enabled),
+		statusIcon(cfg.Notify.OpenCode.Channels.WxPusher.Enabled))
 	fmt.Fprintf(streams.Stdout, i18n.T("view.row_format")+"\n", "OMP",
 		statusIcon(cfg.Notify.OMP.Channels.Feishu.Enabled),
 		statusIcon(cfg.Notify.OMP.Channels.System.Enabled),
@@ -456,7 +466,8 @@ func printCurrentNotifyConfig(streams Streams) error {
 		statusIcon(cfg.Notify.OMP.Channels.DingTalk.Enabled),
 		statusIcon(cfg.Notify.OMP.Channels.Bark.Enabled),
 		statusIcon(cfg.Notify.OMP.Channels.Ntfy.Enabled),
-		statusIcon(cfg.Notify.OMP.Channels.Slack.Enabled))
+		statusIcon(cfg.Notify.OMP.Channels.Slack.Enabled),
+		statusIcon(cfg.Notify.OMP.Channels.WxPusher.Enabled))
 	// 表格用 %-12s 列宽；"DeepSeek Harness" 会撑破边框，故用品牌指南推荐的缩写 DSH。
 	fmt.Fprintf(streams.Stdout, i18n.T("view.row_format")+"\n", "DSH",
 		statusIcon(cfg.Notify.DSH.Channels.Feishu.Enabled),
@@ -466,7 +477,8 @@ func printCurrentNotifyConfig(streams Streams) error {
 		statusIcon(cfg.Notify.DSH.Channels.DingTalk.Enabled),
 		statusIcon(cfg.Notify.DSH.Channels.Bark.Enabled),
 		statusIcon(cfg.Notify.DSH.Channels.Ntfy.Enabled),
-		statusIcon(cfg.Notify.DSH.Channels.Slack.Enabled))
+		statusIcon(cfg.Notify.DSH.Channels.Slack.Enabled),
+		statusIcon(cfg.Notify.DSH.Channels.WxPusher.Enabled))
 	fmt.Fprintf(streams.Stdout, i18n.T("view.row_format")+"\n", "Antigravity",
 		statusIcon(cfg.Notify.Antigravity.Channels.Feishu.Enabled),
 		statusIcon(cfg.Notify.Antigravity.Channels.System.Enabled),
@@ -475,7 +487,8 @@ func printCurrentNotifyConfig(streams Streams) error {
 		statusIcon(cfg.Notify.Antigravity.Channels.DingTalk.Enabled),
 		statusIcon(cfg.Notify.Antigravity.Channels.Bark.Enabled),
 		statusIcon(cfg.Notify.Antigravity.Channels.Ntfy.Enabled),
-		statusIcon(cfg.Notify.Antigravity.Channels.Slack.Enabled))
+		statusIcon(cfg.Notify.Antigravity.Channels.Slack.Enabled),
+		statusIcon(cfg.Notify.Antigravity.Channels.WxPusher.Enabled))
 	fmt.Fprintln(streams.Stdout, i18n.T("view.separator"))
 
 	return nil

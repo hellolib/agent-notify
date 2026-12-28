@@ -55,6 +55,8 @@ func (f *fakePrompter) Confirm(_ string, _ bool) (bool, error) {
 	return value, nil
 }
 
+func (f *fakePrompter) Password(message string) (string, error) { return f.Input(message, "") }
+
 func (f *fakePrompter) Input(_ string, defaultValue string) (string, error) {
 	if len(f.inputs) == 0 {
 		return defaultValue, nil
