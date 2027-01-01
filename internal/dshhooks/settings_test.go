@@ -7,6 +7,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/hellolib/agent-notify/internal/testutil"
 )
 
 // stubRunner 记录调用并把预设结果回放给被测代码。
@@ -62,9 +64,9 @@ func TestHomeDirHonoursDSHHome(t *testing.T) {
 }
 
 func TestHomeDirFallsBackToDotDsh(t *testing.T) {
-	home := t.TempDir()
+	// Windows 上 os.UserHomeDir 读 USERPROFILE 而非 HOME，须一并隔离。
+	home := testutil.IsolateHome(t)
 	t.Setenv(dshHomeEnv, "")
-	t.Setenv("HOME", home)
 
 	got, err := HomeDir()
 	if err != nil {

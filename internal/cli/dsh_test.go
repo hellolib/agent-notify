@@ -3,6 +3,8 @@ package cli
 import (
 	"bytes"
 	"context"
+	"encoding/json"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -38,11 +40,25 @@ func TestRunDshPrintHooks(t *testing.T) {
 	for _, want := range []string{
 		"agent-notify-dsh",
 		"dsh plugin --profile web add agent-notify-dsh",
-		"profiles/web/package.json",
 	} {
 		if !strings.Contains(out, want) {
 			t.Errorf("stdout = %q, want it to contain %q", out, want)
 		}
+	}
+
+	// 落点路径按平台分隔符比较：Windows 上是反斜杠，硬编码正斜杠会误报失败。
+	var plan struct {
+		ProfileDir   string `json:"profile_dir"`
+		ManifestPath string `json:"manifest_path"`
+	}
+	if err := json.Unmarshal(stdout.Bytes(), &plan); err != nil {
+		t.Fatalf("print-hooks output is not valid JSON: %v\n%s", err, out)
+	}
+	if want := filepath.Join(home, "profiles", "web", "package.json"); plan.ManifestPath != want {
+		t.Errorf("manifest_path = %q, want %q", plan.ManifestPath, want)
+	}
+	if want := filepath.Join(home, "profiles", "web"); plan.ProfileDir != want {
+		t.Errorf("profile_dir = %q, want %q", plan.ProfileDir, want)
 	}
 }
 
