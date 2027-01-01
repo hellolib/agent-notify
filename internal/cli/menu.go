@@ -122,6 +122,7 @@ func runTestMenu(ctx context.Context, streams Streams, prompter Prompter) error 
 		{Label: i18n.T("test.bark"), Value: "bark"},
 		{Label: i18n.T("test.ntfy"), Value: "ntfy"},
 		{Label: i18n.T("test.slack"), Value: "slack"},
+		{Label: i18n.T("test.wxpusher"), Value: "wxpusher"},
 		{Label: i18n.T("test.back"), Value: "back"},
 	}, "system")
 	if err != nil {
@@ -145,6 +146,8 @@ func runTestMenu(ctx context.Context, streams Streams, prompter Prompter) error 
 		return runTestNtfy(ctx, streams)
 	case "slack":
 		return runTestSlack(ctx, streams)
+	case "wxpusher":
+		return runTestWxPusher(ctx, streams)
 	default:
 		return nil
 	}
@@ -160,6 +163,7 @@ func runChannelsMenu(ctx context.Context, streams Streams, prompter Prompter) er
 			{Label: i18n.T("channel.bark"), Value: "bark-init"},
 			{Label: i18n.T("channel.ntfy"), Value: "ntfy-init"},
 			{Label: i18n.T("channel.slack"), Value: "slack-init"},
+			{Label: i18n.T("channel.wxpusher"), Value: "wxpusher-init"},
 			{Label: i18n.T("channel.back"), Value: "back"},
 		}, "feishu-init")
 		if err != nil {
@@ -190,6 +194,10 @@ func runChannelsMenu(ctx context.Context, streams Streams, prompter Prompter) er
 			}
 		case "ntfy-init":
 			if err := runInitNtfy(streams, prompter); err != nil {
+				return err
+			}
+		case "wxpusher-init":
+			if err := runInitWxPusher(streams, prompter); err != nil {
 				return err
 			}
 		case "slack-init":
@@ -498,6 +506,7 @@ func runFreezeMenu(streams Streams, prompter Prompter) error {
 		{Label: i18n.T("channel.bark"), Value: "bark"},
 		{Label: i18n.T("channel.ntfy"), Value: "ntfy"},
 		{Label: i18n.T("channel.slack"), Value: "slack"},
+		{Label: i18n.T("channel.wxpusher"), Value: "wxpusher"},
 	}
 	// 默认勾选：当前已配置的远程渠道；系统通知永不默认勾选。
 	// 若正在重设已有冻结，沿用上次冻结渠道（同样过滤掉误存的 system 也不强制）。

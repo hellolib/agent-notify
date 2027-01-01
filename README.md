@@ -18,7 +18,7 @@
 
 Agent Notify hooks into the lifecycle events of AI coding agents (Claude Code, Codex, OpenCode, ZCode, Grok, Droid, OMP/oh-my-pi, DeepSeek Harness, Antigravity, etc.) and pushes them to your phone and desktop. Get notified the moment your agent needs permission, finishes a task, or fails — so you never have to babysit a running agent.
 
-Supported delivery channels: **OS-native system notifications**, **Feishu/Lark**, **WeChat Work (企业微信)**, **DingTalk (钉钉)**, **Bark (iOS)**, and **ntfy**.
+Agent Notify supports **OS-native system notifications**, **Feishu/Lark**, **WeChat Work (企业微信)**, **DingTalk (钉钉)**, **Bark (iOS)**, **ntfy**, and **WxPusher**.
 
 <p align="center">
   <img src="assist/demo.gif" alt="Agent Notify demo" width="800">
@@ -54,7 +54,7 @@ agent-notify send --channel wechat-work --agent omp "Deployment finished; please
 agent-notify send --channel ntfy --agent omp --title "Build result" --message "Build succeeded"
 ```
 
-`send` reads the selected agent's channel configuration and sends explicitly, regardless of that channel's `enabled` flag or event subscription list. Supported channels are `system`, `feishu`, `wechat`, `wechat-work`, `dingtalk`, `bark`, `ntfy`, and `slack`.
+`send` reads the selected agent's channel configuration and sends explicitly, regardless of that channel's `enabled` flag or event subscription list. Supported channels are `system`, `feishu`, `wechat`, `wechat-work`, `dingtalk`, `bark`, `ntfy`, `slack`, and `wxpusher`.
 
 
 
@@ -71,6 +71,7 @@ agent-notify send --channel ntfy --agent omp --title "Build result" --message "B
 | <img src="assist/logo/bark.png" width="24" align="absmiddle"> Bark | Push to iOS devices via a Bark webhook URL | Webhook |
 | <img src="assist/logo/ntfy.png" width="24" align="absmiddle"> ntfy | Push via ntfy.sh or self-hosted ntfy server | Topic |
 | <img src="assist/logo/slack.png" width="24" align="absmiddle"> Slack | Push via Slack Incoming Webhook | Webhook |
+| WxPusher | Send a plain text notification to one personal inbox | Simple Push Token (SPT) |
 | <img src="assist/logo/discord.png" width="24" align="absmiddle"> Discord | Push via Discord channel webhook | 🚧 Webhook |
 | <img src="assist/logo/telegram.png" width="24" align="absmiddle"> Telegram | Push via Telegram Bot API | 🚧 Bot token |
 
@@ -151,6 +152,14 @@ Agent integration config locations:
 - OMP: `~/.omp/agent/extensions/agent-notify.ts` (writes a native TypeScript extension; project scope uses `.omp/extensions/agent-notify.ts`)
 - DeepSeek Harness: `<DSH_HOME>/profiles/<profile>/package.json` (registers the `agent-notify-dsh` bundle; the install itself runs `dsh plugin --profile <profile> add agent-notify-dsh`. DSH has no project-level install location)
 - Antigravity: `~/.gemini/config/hooks.json` (writes named `"agent-notify"` hook → command `agent-notify handle-antigravity-hook`; project scope uses `.agents/hooks.json`)
+
+### WxPusher personal notifications
+
+1. Copy your Simple Push Token (SPT) from **我的 → SPT** in the WxPusher app. Run `agent-notify init`, select your agent and WxPusher, and paste the token at the hidden prompt. Leave it blank to keep an existing token.
+2. Restrict access to `~/.agent-notify/config.yaml` to your account. It stores the token in plain text. Each agent's `channels.wxpusher` section has `enabled` and `spt` fields.
+3. Run `agent-notify test wxpusher` to **send a real test notification**. Check the app to confirm delivery. A successful response only confirms that WxPusher accepted the request. If agents use different SPTs, configure each separately and use `send -a` to choose the agent. Global setup and testing will stop instead of selecting a recipient.
+
+Automatic alerts include only the agent name and event type. They omit prompts, workspace paths, and conversation details. A manual command such as `agent-notify send -a codex -c wxpusher "Build finished"` sends the title and message using the Codex configuration.
 
 ### WeChat Work Bot Binding Tip
 

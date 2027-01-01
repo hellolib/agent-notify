@@ -16,6 +16,7 @@ type Prompter interface {
 	MultiSelect(message string, options []PromptOption, defaults []string) ([]string, error)
 	Confirm(message string, defaultValue bool) (bool, error)
 	Input(message, defaultValue string) (string, error)
+	Password(message string) (string, error)
 }
 
 // PromptOption represents a selectable option in prompts.
@@ -365,6 +366,7 @@ func (s *Service) disableAgentNotification(cfg config.Config, path, agent string
 		cfg.Notify.ClaudeCode.Channels.Ntfy.Enabled = false
 		cfg.Notify.ClaudeCode.Channels.Slack.Enabled = false
 		cfg.Notify.ClaudeCode.Channels.Slack.WebhookURL = ""
+		cfg.Notify.ClaudeCode.Channels.WxPusher = config.WxPusherChannelConfig{}
 		cfg.Notify.ClaudeCode.Events = nil
 		cfg.Agent.ClaudeCode.Enabled = false
 	case "codex":
@@ -378,6 +380,7 @@ func (s *Service) disableAgentNotification(cfg config.Config, path, agent string
 		cfg.Notify.Codex.Channels.Ntfy.Enabled = false
 		cfg.Notify.Codex.Channels.Slack.Enabled = false
 		cfg.Notify.Codex.Channels.Slack.WebhookURL = ""
+		cfg.Notify.Codex.Channels.WxPusher = config.WxPusherChannelConfig{}
 		cfg.Notify.Codex.Events = nil
 		cfg.Agent.Codex.Enabled = false
 	case "zcode":
@@ -391,6 +394,7 @@ func (s *Service) disableAgentNotification(cfg config.Config, path, agent string
 		cfg.Notify.ZCode.Channels.Ntfy.Enabled = false
 		cfg.Notify.ZCode.Channels.Slack.Enabled = false
 		cfg.Notify.ZCode.Channels.Slack.WebhookURL = ""
+		cfg.Notify.ZCode.Channels.WxPusher = config.WxPusherChannelConfig{}
 		cfg.Notify.ZCode.Events = nil
 		cfg.Agent.ZCode.Enabled = false
 	case "grok":
@@ -404,6 +408,7 @@ func (s *Service) disableAgentNotification(cfg config.Config, path, agent string
 		cfg.Notify.Grok.Channels.Ntfy.Enabled = false
 		cfg.Notify.Grok.Channels.Slack.Enabled = false
 		cfg.Notify.Grok.Channels.Slack.WebhookURL = ""
+		cfg.Notify.Grok.Channels.WxPusher = config.WxPusherChannelConfig{}
 		cfg.Notify.Grok.Events = nil
 		cfg.Agent.Grok.Enabled = false
 	case "droid":
@@ -417,6 +422,7 @@ func (s *Service) disableAgentNotification(cfg config.Config, path, agent string
 		cfg.Notify.Droid.Channels.Ntfy.Enabled = false
 		cfg.Notify.Droid.Channels.Slack.Enabled = false
 		cfg.Notify.Droid.Channels.Slack.WebhookURL = ""
+		cfg.Notify.Droid.Channels.WxPusher = config.WxPusherChannelConfig{}
 		cfg.Notify.Droid.Events = nil
 		cfg.Agent.Droid.Enabled = false
 	case "opencode":
@@ -430,6 +436,7 @@ func (s *Service) disableAgentNotification(cfg config.Config, path, agent string
 		cfg.Notify.OpenCode.Channels.Ntfy.Enabled = false
 		cfg.Notify.OpenCode.Channels.Slack.Enabled = false
 		cfg.Notify.OpenCode.Channels.Slack.WebhookURL = ""
+		cfg.Notify.OpenCode.Channels.WxPusher = config.WxPusherChannelConfig{}
 		cfg.Notify.OpenCode.Events = nil
 		cfg.Agent.OpenCode.Enabled = false
 	case "omp":
@@ -443,6 +450,7 @@ func (s *Service) disableAgentNotification(cfg config.Config, path, agent string
 		cfg.Notify.OMP.Channels.Ntfy.Enabled = false
 		cfg.Notify.OMP.Channels.Slack.Enabled = false
 		cfg.Notify.OMP.Channels.Slack.WebhookURL = ""
+		cfg.Notify.OMP.Channels.WxPusher = config.WxPusherChannelConfig{}
 		cfg.Notify.OMP.Events = nil
 		cfg.Agent.OMP.Enabled = false
 	case "dsh":
@@ -456,6 +464,7 @@ func (s *Service) disableAgentNotification(cfg config.Config, path, agent string
 		cfg.Notify.DSH.Channels.Ntfy.Enabled = false
 		cfg.Notify.DSH.Channels.Slack.Enabled = false
 		cfg.Notify.DSH.Channels.Slack.WebhookURL = ""
+		cfg.Notify.DSH.Channels.WxPusher = config.WxPusherChannelConfig{}
 		cfg.Notify.DSH.Events = nil
 		cfg.Agent.DSH.Enabled = false
 	case "antigravity":
@@ -469,6 +478,7 @@ func (s *Service) disableAgentNotification(cfg config.Config, path, agent string
 		cfg.Notify.Antigravity.Channels.Ntfy.Enabled = false
 		cfg.Notify.Antigravity.Channels.Slack.Enabled = false
 		cfg.Notify.Antigravity.Channels.Slack.WebhookURL = ""
+		cfg.Notify.Antigravity.Channels.WxPusher = config.WxPusherChannelConfig{}
 		cfg.Notify.Antigravity.Events = nil
 		cfg.Agent.Antigravity.Enabled = false
 	}

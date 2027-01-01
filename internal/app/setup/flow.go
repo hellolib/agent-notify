@@ -5,10 +5,12 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"strings"
 
 	"github.com/hellolib/agent-notify/internal/common"
 	"github.com/hellolib/agent-notify/internal/config"
 	"github.com/hellolib/agent-notify/internal/i18n"
+	"github.com/hellolib/agent-notify/internal/notify"
 )
 
 const (
@@ -29,6 +31,7 @@ const (
 	channelBark      = "bark"
 	channelNtfy      = "ntfy"
 	channelSlack     = "slack"
+	channelWxPusher  = "wxpusher"
 	installScopeUsr  = "user"
 	installScopePrj  = "project"
 )
@@ -43,6 +46,7 @@ func channelOptions() []PromptOption {
 		{Label: i18n.T("channel.bark"), Value: channelBark},
 		{Label: i18n.T("channel.ntfy"), Value: channelNtfy},
 		{Label: i18n.T("channel.slack"), Value: channelSlack},
+		{Label: i18n.T("channel.wxpusher"), Value: channelWxPusher},
 	}
 }
 
@@ -55,10 +59,11 @@ type channelSelection struct {
 	Bark       bool
 	Ntfy       bool
 	Slack      bool
+	WxPusher   bool
 }
 
 func (c channelSelection) hasAny() bool {
-	return c.System || c.Feishu || c.Wechat || c.WechatWork || c.DingTalk || c.Bark || c.Ntfy || c.Slack
+	return c.System || c.Feishu || c.Wechat || c.WechatWork || c.DingTalk || c.Bark || c.Ntfy || c.Slack || c.WxPusher
 }
 
 type configureAgentRequest struct {
@@ -183,6 +188,9 @@ func currentChannelValues(channels config.ChannelsConfig) []string {
 	if channels.Slack.Enabled {
 		values = append(values, channelSlack)
 	}
+	if channels.WxPusher.Enabled {
+		values = append(values, channelWxPusher)
+	}
 	return values
 }
 
@@ -196,6 +204,7 @@ func channelSelectionFromChoices(choices []string) channelSelection {
 		Bark:       slices.Contains(choices, channelBark),
 		Ntfy:       slices.Contains(choices, channelNtfy),
 		Slack:      slices.Contains(choices, channelSlack),
+		WxPusher:   slices.Contains(choices, channelWxPusher),
 	}
 }
 
@@ -608,6 +617,7 @@ func applyChannelSelection(channels config.ChannelsConfig, selection channelSele
 	next.Bark.Enabled = selection.Bark
 	next.Ntfy.Enabled = selection.Ntfy
 	next.Slack.Enabled = selection.Slack
+	next.WxPusher.Enabled = selection.WxPusher
 	return next
 }
 
@@ -669,7 +679,30 @@ func promptWebhookURLs(
 		}
 		next.Slack.WebhookURL = webhookURL
 	}
+	if selection.WxPusher {
+		spt, err := PromptWxPusherSPT(prompter.Password, next.WxPusher.SPT)
+		if err != nil {
+			return config.ChannelsConfig{}, err
+		}
+		next.WxPusher.SPT = spt
+	}
 	return next, nil
+}
+
+// PromptWxPusherSPT 不向终端回显现有令牌。空输入仅可保留已有值。
+func PromptWxPusherSPT(password func(string) (string, error), current string) (string, error) {
+	spt, err := password(i18n.T("prompt.wxpusher_spt"))
+	if err != nil {
+		return "", err
+	}
+	spt = strings.TrimSpace(spt)
+	if spt == "" {
+		spt = current
+	}
+	if !notify.ValidWxPusherSPT(spt) {
+		return "", errors.New(i18n.T("err.wxpusher_invalid"))
+	}
+	return spt, nil
 }
 
 func normalizedInstallScope(scope string) string {

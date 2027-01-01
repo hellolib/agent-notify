@@ -86,14 +86,21 @@ type AgentNotifyConfig struct {
 
 // ChannelsConfig holds configuration for notification channels.
 type ChannelsConfig struct {
-	Feishu     ChannelConfig           `yaml:"feishu"`      // 飞书通知配置
-	System     SystemChannelConfig     `yaml:"system"`      // 系统通知配置
-	Wechat     WechatChannelConfig     `yaml:"wechat"`      // 微信个人/网关 Webhook 通知配置
-	WechatWork WechatWorkChannelConfig `yaml:"wechat_work"` // 企业微信通知配置
-	DingTalk   DingTalkChannelConfig   `yaml:"dingtalk"`    // 钉钉通知配置
-	Bark       BarkChannelConfig       `yaml:"bark"`        // Bark 通知配置
-	Ntfy       NtfyChannelConfig       `yaml:"ntfy"`        // Ntfy 通知配置
-	Slack      SlackChannelConfig      `yaml:"slack"`       // Slack 通知配置
+	Feishu     ChannelConfig           `yaml:"feishu"`             // 飞书通知配置
+	System     SystemChannelConfig     `yaml:"system"`             // 系统通知配置
+	Wechat     WechatChannelConfig     `yaml:"wechat"`             // 微信个人/网关 Webhook 通知配置
+	WechatWork WechatWorkChannelConfig `yaml:"wechat_work"`        // 企业微信通知配置
+	DingTalk   DingTalkChannelConfig   `yaml:"dingtalk"`           // 钉钉通知配置
+	Bark       BarkChannelConfig       `yaml:"bark"`               // Bark 通知配置
+	Ntfy       NtfyChannelConfig       `yaml:"ntfy"`               // Ntfy 通知配置
+	Slack      SlackChannelConfig      `yaml:"slack"`              // Slack 通知配置
+	WxPusher   WxPusherChannelConfig   `yaml:"wxpusher,omitempty"` // WxPusher 个人推送
+}
+
+// WxPusherChannelConfig 配置单个收件人的极简推送令牌。
+type WxPusherChannelConfig struct {
+	Enabled bool   `yaml:"enabled"`
+	SPT     string `yaml:"spt,omitempty"`
 }
 
 // ChannelConfig holds configuration for a single notification channel.
@@ -441,7 +448,8 @@ func anyChannelEnabled(c ChannelsConfig) bool {
 		c.DingTalk.Enabled ||
 		c.Bark.Enabled ||
 		c.Ntfy.Enabled ||
-		c.Slack.Enabled
+		c.Slack.Enabled ||
+		c.WxPusher.Enabled
 }
 
 func Save(path string, cfg Config) error {

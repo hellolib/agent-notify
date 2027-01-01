@@ -71,6 +71,8 @@ func (m *mockPrompter) Confirm(message string, defaultValue bool) (bool, error) 
 	return m.confirmResult, nil
 }
 
+func (m *mockPrompter) Password(message string) (string, error) { return m.Input(message, "") }
+
 func (m *mockPrompter) Input(message, defaultValue string) (string, error) {
 	if len(m.inputResults) > 0 {
 		value := m.inputResults[0]
@@ -474,5 +476,29 @@ func TestAntigravityEventOptionsCoverAllFour(t *testing.T) {
 		if !seen[want] {
 			t.Errorf("antigravityEventOptionsFn() is missing %q", want)
 		}
+	}
+}
+
+func TestWxPusherSelection(t *testing.T) {
+	selected := channelSelectionFromChoices([]string{"wxpusher"})
+	if !selected.hasAny() || !promptOptionsContain(channelOptions(), "wxpusher") {
+		t.Fatal("missing channel")
+	}
+	cfg := applyChannelSelection(config.ChannelsConfig{}, selected)
+	for _, value := range []string{" SPT_example ", ""} {
+		var err error
+		cfg, err = promptWebhookURLs(&mockPrompter{inputResult: value}, cfg, selected)
+		if err != nil || !cfg.WxPusher.Enabled || cfg.WxPusher.SPT != "SPT_example" {
+			t.Fatal("invalid selection")
+		}
+	}
+	if current := currentChannelValues(cfg); len(current) != 1 || current[0] != "wxpusher" {
+		t.Fatal("not selected")
+	}
+	if _, err := promptWebhookURLs(&mockPrompter{inputResult: "SPT_a,SPT_b"}, cfg, selected); err == nil {
+		t.Fatal("accepted multiple tokens")
+	}
+	if applyChannelSelection(cfg, channelSelection{}).WxPusher.Enabled {
+		t.Fatal("still enabled")
 	}
 }

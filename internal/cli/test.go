@@ -20,6 +20,10 @@ func newTestCmd(ctx context.Context, streams Streams) *cobra.Command {
 		newTestBarkCmd(ctx, streams),
 		newTestDingTalkCmd(ctx, streams),
 		newTestNtfyCmd(ctx, streams),
+		&cobra.Command{
+			Use: "wxpusher", Short: "Send a WxPusher test notification", Args: cobra.NoArgs,
+			RunE: func(cmd *cobra.Command, args []string) error { return runTestWxPusher(ctx, streams) },
+		},
 	)
 	return cmd
 }

@@ -20,6 +20,7 @@ var knownFreezeChannels = map[string]struct{}{
 	"dingtalk":    {},
 	"bark":        {},
 	"ntfy":        {},
+	"wxpusher":    {},
 	"slack":       {},
 }
 
@@ -155,6 +156,9 @@ func enabledRemoteFreezeChannels(cfg config.Config) []string {
 		}
 		if c.Slack.Enabled && c.Slack.WebhookURL != "" {
 			enabled["slack"] = true
+		}
+		if c.WxPusher.Enabled && c.WxPusher.SPT != "" {
+			enabled["wxpusher"] = true
 		}
 	}
 	out := make([]string, 0, len(state.RemoteFreezeChannels))

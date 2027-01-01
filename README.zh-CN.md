@@ -16,7 +16,7 @@
 
 ## 项目简介
 
-一个面向 AI Agent 的通知配置工具。支持将 Claude Code、Codex、OpenCode、ZCode (Z.ai)、Grok、Droid、OMP (oh-my-pi)、DeepSeek Harness、Antigravity 等 Agent 的事件通知推送到飞书、企业微信、钉钉、Bark、ntfy 和系统通知。
+一个面向 AI Agent 的通知配置工具。支持将 Claude Code、Codex、OpenCode、ZCode (Z.ai)、Grok、Droid、OMP (oh-my-pi)、DeepSeek Harness、Antigravity 等 Agent 的事件通知推送到飞书、企业微信、钉钉、Bark、ntfy、WxPusher 和系统通知。
 
 <p align="center">
   <img src="assist/demo.gif" alt="Agent Notify 演示" width="800">
@@ -52,7 +52,7 @@ agent-notify send --channel wechat-work --agent omp "部署完成，请检查服
 agent-notify send --channel ntfy --agent omp --title "构建结果" --message "构建成功"
 ```
 
-`send` 会读取对应 Agent 的渠道配置，并显式发送一条消息，不受该渠道 `enabled` 开关和事件订阅列表限制。支持 `system`、`feishu`、`wechat`、`wechat-work`、`dingtalk`、`bark`、`ntfy` 和 `slack`。
+`send` 会读取对应 Agent 的渠道配置，并显式发送一条消息，不受该渠道 `enabled` 开关和事件订阅列表限制。支持 `system`、`feishu`、`wechat`、`wechat-work`、`dingtalk`、`bark`、`ntfy`、`slack` 和 `wxpusher`。
 
 
 ## 功能特性
@@ -66,6 +66,7 @@ agent-notify send --channel ntfy --agent omp --title "构建结果" --message "�
 | <img src="assist/logo/bark.png" width="24" align="absmiddle"> Bark  | 支持通过 Bark Webhook URL 推送到 iOS 设备 | Webhook |
 | <img src="assist/logo/ntfy.png" width="24" align="absmiddle"> ntfy  | 通过 ntfy.sh 或自托管 ntfy 服务推送 | Topic |
 | <img src="assist/logo/slack.png" width="24" align="absmiddle"> Slack | 通过 Slack Incoming Webhook 推送 | Webhook |
+| WxPusher | 向本人发送纯文本通知 | 个人推送令牌（SPT） |
 | <img src="assist/logo/discord.png" width="24" align="absmiddle"> Discord | 通过 Discord 频道 Webhook 推送 | 🚧 Webhook |
 | <img src="assist/logo/telegram.png" width="24" align="absmiddle"> Telegram | 通过 Telegram Bot API 推送 | 🚧 Bot token |
 
@@ -149,6 +150,14 @@ Agent 集成配置位置：
 - OMP: `~/.omp/agent/extensions/agent-notify.ts`（写入原生 TS Extension；项目 scope 为 `.omp/extensions/agent-notify.ts`）
 - DSH: `<DSH_HOME>/profiles/<profile>/package.json`（写入 `agent-notify-dsh` bundle；实际安装由 `dsh plugin --profile <profile> add agent-notify-dsh` 完成，DSH 无项目级落点）
 - Antigravity: `~/.gemini/config/hooks.json`（写入具名 hook `"agent-notify"` → 命令 `agent-notify handle-antigravity-hook`；项目 scope 为 `.agents/hooks.json`）
+
+### WxPusher 个人推送
+
+1. 在 WxPusher 客户端的「我的 → SPT」复制个人推送令牌。运行 `agent-notify init`，选择 Agent 和 WxPusher，在隐藏输入提示下粘贴令牌。已配置时可留空保留原值。
+2. 将 `~/.agent-notify/config.yaml` 的访问权限限于本人。令牌以明文保存在该文件中。每个 Agent 的 `channels.wxpusher` 下有 `enabled` 和 `spt` 两个配置项。
+3. 运行 `agent-notify test wxpusher` 会**实际发送一条测试通知**。成功返回只表示 WxPusher 已受理，请在客户端确认收件。不同 Agent 使用不同 SPT 时，全局渠道配置和测试会暂停。请分别配置，并用 `send -a` 指定 Agent。
+
+自动提醒只包含 Agent 名称和事件类别，省略提示词、工作目录和对话内容。手动运行 `agent-notify send -a codex -c wxpusher "构建完成"` 会使用 Codex 的配置发送标题和正文。
 
 ### 企业微信机器人绑定小技巧
 

@@ -22,6 +22,7 @@ var catalog = map[string]map[Lang]string{
 	"test.bark":            {ZhCN: "Bark", EnUS: "Bark"},
 	"test.ntfy":            {ZhCN: "Ntfy", EnUS: "Ntfy"},
 	"test.slack":           {ZhCN: "Slack", EnUS: "Slack"},
+	"test.wxpusher":        {ZhCN: "WxPusher", EnUS: "WxPusher"},
 	"test.back":            {ZhCN: "返回", EnUS: "Back"},
 
 	// ── Channel sub-menu ───────────────────────────────────────
@@ -33,6 +34,7 @@ var catalog = map[string]map[Lang]string{
 	"channel.bark":            {ZhCN: "Bark", EnUS: "Bark"},
 	"channel.ntfy":            {ZhCN: "Ntfy", EnUS: "Ntfy"},
 	"channel.slack":           {ZhCN: "Slack", EnUS: "Slack"},
+	"channel.wxpusher":        {ZhCN: "WxPusher", EnUS: "WxPusher"},
 	"channel.back":            {ZhCN: "返回", EnUS: "Back"},
 
 	// ── Setup flow prompts ─────────────────────────────────────
@@ -61,6 +63,7 @@ var catalog = map[string]map[Lang]string{
 	"prompt.bark_webhook":            {ZhCN: "Bark Webhook URL", EnUS: "Bark Webhook URL"},
 	"prompt.ntfy_topic_url":          {ZhCN: "Ntfy Topic URL", EnUS: "Ntfy Topic URL"},
 	"prompt.slack_webhook":           {ZhCN: "Slack Incoming Webhook URL", EnUS: "Slack Incoming Webhook URL"},
+	"prompt.wxpusher_spt":            {ZhCN: "WxPusher SPT（隐藏输入，明文保存在本地配置中，留空保留已有值）", EnUS: "WxPusher SPT (hidden, plain text in local config, blank keeps existing token)"},
 
 	// ── Survey help text ───────────────────────────────────────
 	"prompt.help.multiselect": {ZhCN: "[↑↓ 移动, 空格 选择/取消, Enter 确认] ", EnUS: "[↑↓ navigate, space toggle, enter confirm] "},
@@ -84,6 +87,9 @@ var catalog = map[string]map[Lang]string{
 	"err.bark_not_configured":            {ZhCN: "未配置 Bark Webhook URL，请先运行配置向导", EnUS: "Bark Webhook URL not configured; please run setup first"},
 	"err.ntfy_not_configured":            {ZhCN: "未配置 Ntfy Topic URL，请先运行配置向导", EnUS: "Ntfy Topic URL not configured; please run setup first"},
 	"err.slack_not_configured":           {ZhCN: "未配置 Slack Webhook URL，请先运行配置向导", EnUS: "Slack Webhook URL not configured; please run setup first"},
+	"err.wxpusher_multiple":              {ZhCN: "不同 Agent 使用不同的 WxPusher SPT，请按 Agent 配置，使用 send -a 指定收件配置", EnUS: "Different WxPusher tokens are configured. Configure each agent separately and use send -a to choose a recipient."},
+	"err.wxpusher_invalid":               {ZhCN: "请填写一个有效的 WxPusher 个人推送令牌（SPT）", EnUS: "Enter one valid WxPusher Simple Push Token (SPT)"},
+	"err.wxpusher_not_configured":        {ZhCN: "未配置 WxPusher SPT，请先运行配置向导", EnUS: "Run setup to configure a WxPusher SPT first"},
 
 	// ── Clean / reset flow ─────────────────────────────────────
 	"clean.confirm":          {ZhCN: "确认清理所有配置？", EnUS: "Reset all configuration?"},
@@ -111,10 +117,13 @@ var catalog = map[string]map[Lang]string{
 	// ── Slack init ─────────────────────────────────────────────
 	"slack.init_done": {ZhCN: "✅ Slack Webhook 配置完成", EnUS: "✅ Slack Webhook configured"},
 
+	// ── WxPusher init ──────────────────────────────────────────
+	"wxpusher.init_done": {ZhCN: "✅ WxPusher SPT 配置完成", EnUS: "✅ WxPusher SPT configured"},
+
 	// ── View config table ──────────────────────────────────────
-	"view.header":     {ZhCN: "| Agent        | 飞书 | 系统 | 微信 | 企微 | 钉钉 | Bark | Ntfy | Slack |", EnUS: "| Agent        | Feishu|System|WeChat| WeCom| DingT.| Bark | Ntfy | Slack |"},
-	"view.separator":  {ZhCN: "+--------------+------+------+------+------+------+------+------+-------+", EnUS: "+--------------+------+------+------+------+------+------+------+-------+"},
-	"view.row_format": {ZhCN: "| %-12s |  %s  |  %s  |  %s  |  %s  |  %s  |  %s  |  %s  |  %s  |", EnUS: "| %-12s |  %s  |  %s  |  %s  |  %s  |  %s  |  %s  |  %s  |  %s  |"},
+	"view.header":     {ZhCN: "| Agent        | 飞书 | 系统 | 微信 | 企微 | 钉钉 | Bark | Ntfy | Slack | WxPusher |", EnUS: "| Agent        |Feishu|System|WeChat| WeCom|DingT.| Bark | Ntfy | Slack | WxPusher |"},
+	"view.separator":  {ZhCN: "+--------------+------+------+------+------+------+------+------+-------+----------+", EnUS: "+--------------+------+------+------+------+------+------+------+-------+----------+"},
+	"view.row_format": {ZhCN: "| %-12s |  %s  |  %s  |  %s  |  %s  |  %s  |  %s  |  %s  |  %s   |    %s    |", EnUS: "| %-12s |  %s  |  %s  |  %s  |  %s  |  %s  |  %s  |  %s  |  %s   |    %s    |"},
 
 	// ── Doctor output ──────────────────────────────────────────
 	"doctor.config_file":      {ZhCN: "配置文件: %s\n\n", EnUS: "Config file: %s\n\n"},
@@ -122,8 +131,8 @@ var catalog = map[string]map[Lang]string{
 	"doctor.agent_sep":        {ZhCN: "+--------------+----------+----------------+", EnUS: "+--------------+----------+----------------+"},
 	"doctor.agent_header":     {ZhCN: "| Agent        | 安装状态 | 集成配置       |", EnUS: "| Agent        | Installed| Integration    |"},
 	"doctor.channel_status":   {ZhCN: "【通知渠道状态】", EnUS: "【Notification Channels】"},
-	"doctor.channel_sep":      {ZhCN: "+--------------+------+------+------+------+------+------+------+-------+", EnUS: "+--------------+------+------+------+------+------+------+------+-------+"},
-	"doctor.channel_header":   {ZhCN: "| Agent        | 飞书 | 系统 | 微信 | 企微 | 钉钉 | Bark | Ntfy | Slack |", EnUS: "| Agent        | Feishu|System|WeChat| WeCom| DingT.| Bark | Ntfy | Slack |"},
+	"doctor.channel_sep":      {ZhCN: "+--------------+------+------+------+------+------+------+------+-------+----------+", EnUS: "+--------------+------+------+------+------+------+------+------+-------+----------+"},
+	"doctor.channel_header":   {ZhCN: "| Agent        | 飞书 | 系统 | 微信 | 企微 | 钉钉 | Bark | Ntfy | Slack | WxPusher |", EnUS: "| Agent        |Feishu|System|WeChat| WeCom|DingT.| Bark | Ntfy | Slack | WxPusher |"},
 	"doctor.system_env":       {ZhCN: "【系统环境】", EnUS: "【System Environment】"},
 	"doctor.env_sep":          {ZhCN: "+----------------------+------------+", EnUS: "+----------------------+------------+"},
 	"doctor.env_header":       {ZhCN: "| 检查项               | 状态       |", EnUS: "| Check Item           | Status     |"},
@@ -159,6 +168,7 @@ var catalog = map[string]map[Lang]string{
 	"test.msg_body_bark":            {ZhCN: "这是一条 Bark 测试消息", EnUS: "This is a Bark test notification"},
 	"test.msg_body_ntfy":            {ZhCN: "这是一条 Ntfy 测试消息", EnUS: "This is a Ntfy test notification"},
 	"test.msg_body_slack":           {ZhCN: "这是一条 Slack 测试消息", EnUS: "This is a Slack test notification"},
+	"test.msg_body_wxpusher":        {ZhCN: "这是一条 WxPusher 测试消息", EnUS: "This is a WxPusher test notification"},
 	"test.feishu_sent":              {ZhCN: "飞书测试通知已发送", EnUS: "Feishu test notification sent"},
 	"test.system_sent":              {ZhCN: "系统测试通知已发送", EnUS: "System test notification sent"},
 	"test.wechat_personal_sent":     {ZhCN: "微信测试通知已发送", EnUS: "WeChat test notification sent"},
@@ -167,6 +177,7 @@ var catalog = map[string]map[Lang]string{
 	"test.bark_sent":                {ZhCN: "Bark 测试通知已发送", EnUS: "Bark test notification sent"},
 	"test.ntfy_sent":                {ZhCN: "Ntfy 测试通知已发送", EnUS: "Ntfy test notification sent"},
 	"test.slack_sent":               {ZhCN: "Slack 测试通知已发送", EnUS: "Slack test notification sent"},
+	"test.wxpusher_sent":            {ZhCN: "WxPusher 已受理测试通知，请在客户端核对收件", EnUS: "WxPusher accepted the test notification. Check the app for delivery."},
 
 	// ── Setup service messages ─────────────────────────────────
 	"setup.config_file":             {ZhCN: "配置文件: %s\n", EnUS: "Config file: %s\n"},

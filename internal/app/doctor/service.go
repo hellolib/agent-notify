@@ -137,6 +137,7 @@ type DiagnosticsResult struct {
 	ClaudeBarkEnabled            bool
 	ClaudeNtfyEnabled            bool
 	ClaudeSlackEnabled           bool
+	ClaudeWxPusherEnabled        bool
 	CodexFeishuEnabled           bool
 	CodexSystemEnabled           bool
 	CodexWechatEnabled           bool
@@ -145,6 +146,7 @@ type DiagnosticsResult struct {
 	CodexBarkEnabled             bool
 	CodexNtfyEnabled             bool
 	CodexSlackEnabled            bool
+	CodexWxPusherEnabled         bool
 	ZcodeInstalled               bool
 	ZcodeHookInstalled           bool
 	ZcodeFeishuEnabled           bool
@@ -155,6 +157,7 @@ type DiagnosticsResult struct {
 	ZcodeBarkEnabled             bool
 	ZcodeNtfyEnabled             bool
 	ZcodeSlackEnabled            bool
+	ZcodeWxPusherEnabled         bool
 	GrokInstalled                bool
 	GrokHookInstalled            bool
 	GrokFeishuEnabled            bool
@@ -165,6 +168,7 @@ type DiagnosticsResult struct {
 	GrokBarkEnabled              bool
 	GrokNtfyEnabled              bool
 	GrokSlackEnabled             bool
+	GrokWxPusherEnabled          bool
 	DroidInstalled               bool
 	DroidHookInstalled           bool
 	OpenCodeInstalled            bool
@@ -177,6 +181,7 @@ type DiagnosticsResult struct {
 	OpenCodeBarkEnabled          bool
 	OpenCodeNtfyEnabled          bool
 	OpenCodeSlackEnabled         bool
+	OpenCodeWxPusherEnabled      bool
 	OMPInstalled                 bool
 	OMPHookInstalled             bool
 	OMPFeishuEnabled             bool
@@ -187,6 +192,7 @@ type DiagnosticsResult struct {
 	OMPBarkEnabled               bool
 	OMPNtfyEnabled               bool
 	OMPSlackEnabled              bool
+	OMPWxPusherEnabled           bool
 	DSHInstalled                 bool
 	DSHHookInstalled             bool
 	DSHFeishuEnabled             bool
@@ -197,6 +203,7 @@ type DiagnosticsResult struct {
 	DSHBarkEnabled               bool
 	DSHNtfyEnabled               bool
 	DSHSlackEnabled              bool
+	DSHWxPusherEnabled           bool
 	AntigravityInstalled         bool
 	AntigravityHookInstalled     bool
 	AntigravityFeishuEnabled     bool
@@ -207,6 +214,7 @@ type DiagnosticsResult struct {
 	AntigravityBarkEnabled       bool
 	AntigravityNtfyEnabled       bool
 	AntigravitySlackEnabled      bool
+	AntigravityWxPusherEnabled   bool
 	DroidFeishuEnabled           bool
 	DroidSystemEnabled           bool
 	DroidWechatEnabled           bool
@@ -215,6 +223,7 @@ type DiagnosticsResult struct {
 	DroidBarkEnabled             bool
 	DroidNtfyEnabled             bool
 	DroidSlackEnabled            bool
+	DroidWxPusherEnabled         bool
 	ClaudeIntegrationStatus      DiagnosticStatus
 	CodexIntegrationStatus       DiagnosticStatus
 	ZcodeIntegrationStatus       DiagnosticStatus
@@ -370,6 +379,7 @@ func (s *Service) Run() (*DiagnosticsResult, error) {
 	result.ClaudeBarkEnabled = cfgLoadErr == nil && cfg.Notify.ClaudeCode.Channels.Bark.Enabled
 	result.ClaudeNtfyEnabled = cfgLoadErr == nil && cfg.Notify.ClaudeCode.Channels.Ntfy.Enabled
 	result.ClaudeSlackEnabled = cfgLoadErr == nil && cfg.Notify.ClaudeCode.Channels.Slack.Enabled
+	result.ClaudeWxPusherEnabled = cfgLoadErr == nil && cfg.Notify.ClaudeCode.Channels.WxPusher.Enabled
 	result.CodexFeishuEnabled = cfgLoadErr == nil && cfg.Notify.Codex.Channels.Feishu.Enabled
 	result.CodexSystemEnabled = cfgLoadErr == nil && cfg.Notify.Codex.Channels.System.Enabled
 	result.CodexWechatEnabled = cfgLoadErr == nil && cfg.Notify.Codex.Channels.Wechat.Enabled
@@ -378,6 +388,7 @@ func (s *Service) Run() (*DiagnosticsResult, error) {
 	result.CodexBarkEnabled = cfgLoadErr == nil && cfg.Notify.Codex.Channels.Bark.Enabled
 	result.CodexNtfyEnabled = cfgLoadErr == nil && cfg.Notify.Codex.Channels.Ntfy.Enabled
 	result.CodexSlackEnabled = cfgLoadErr == nil && cfg.Notify.Codex.Channels.Slack.Enabled
+	result.CodexWxPusherEnabled = cfgLoadErr == nil && cfg.Notify.Codex.Channels.WxPusher.Enabled
 	result.ZcodeFeishuEnabled = cfgLoadErr == nil && cfg.Notify.ZCode.Channels.Feishu.Enabled
 	result.ZcodeSystemEnabled = cfgLoadErr == nil && cfg.Notify.ZCode.Channels.System.Enabled
 	result.ZcodeWechatEnabled = cfgLoadErr == nil && cfg.Notify.ZCode.Channels.Wechat.Enabled
@@ -386,6 +397,7 @@ func (s *Service) Run() (*DiagnosticsResult, error) {
 	result.ZcodeBarkEnabled = cfgLoadErr == nil && cfg.Notify.ZCode.Channels.Bark.Enabled
 	result.ZcodeNtfyEnabled = cfgLoadErr == nil && cfg.Notify.ZCode.Channels.Ntfy.Enabled
 	result.ZcodeSlackEnabled = cfgLoadErr == nil && cfg.Notify.ZCode.Channels.Slack.Enabled
+	result.ZcodeWxPusherEnabled = cfgLoadErr == nil && cfg.Notify.ZCode.Channels.WxPusher.Enabled
 	result.GrokFeishuEnabled = cfgLoadErr == nil && cfg.Notify.Grok.Channels.Feishu.Enabled
 	result.GrokSystemEnabled = cfgLoadErr == nil && cfg.Notify.Grok.Channels.System.Enabled
 	result.GrokWechatEnabled = cfgLoadErr == nil && cfg.Notify.Grok.Channels.Wechat.Enabled
@@ -394,6 +406,7 @@ func (s *Service) Run() (*DiagnosticsResult, error) {
 	result.GrokBarkEnabled = cfgLoadErr == nil && cfg.Notify.Grok.Channels.Bark.Enabled
 	result.GrokNtfyEnabled = cfgLoadErr == nil && cfg.Notify.Grok.Channels.Ntfy.Enabled
 	result.GrokSlackEnabled = cfgLoadErr == nil && cfg.Notify.Grok.Channels.Slack.Enabled
+	result.GrokWxPusherEnabled = cfgLoadErr == nil && cfg.Notify.Grok.Channels.WxPusher.Enabled
 	result.DroidFeishuEnabled = cfgLoadErr == nil && cfg.Notify.Droid.Channels.Feishu.Enabled
 	result.DroidSystemEnabled = cfgLoadErr == nil && cfg.Notify.Droid.Channels.System.Enabled
 	result.DroidWechatEnabled = cfgLoadErr == nil && cfg.Notify.Droid.Channels.Wechat.Enabled
@@ -402,6 +415,7 @@ func (s *Service) Run() (*DiagnosticsResult, error) {
 	result.DroidBarkEnabled = cfgLoadErr == nil && cfg.Notify.Droid.Channels.Bark.Enabled
 	result.DroidNtfyEnabled = cfgLoadErr == nil && cfg.Notify.Droid.Channels.Ntfy.Enabled
 	result.DroidSlackEnabled = cfgLoadErr == nil && cfg.Notify.Droid.Channels.Slack.Enabled
+	result.DroidWxPusherEnabled = cfgLoadErr == nil && cfg.Notify.Droid.Channels.WxPusher.Enabled
 	result.OpenCodeFeishuEnabled = cfgLoadErr == nil && cfg.Notify.OpenCode.Channels.Feishu.Enabled
 	result.OpenCodeSystemEnabled = cfgLoadErr == nil && cfg.Notify.OpenCode.Channels.System.Enabled
 	result.OpenCodeWechatEnabled = cfgLoadErr == nil && cfg.Notify.OpenCode.Channels.Wechat.Enabled
@@ -410,6 +424,7 @@ func (s *Service) Run() (*DiagnosticsResult, error) {
 	result.OpenCodeBarkEnabled = cfgLoadErr == nil && cfg.Notify.OpenCode.Channels.Bark.Enabled
 	result.OpenCodeNtfyEnabled = cfgLoadErr == nil && cfg.Notify.OpenCode.Channels.Ntfy.Enabled
 	result.OpenCodeSlackEnabled = cfgLoadErr == nil && cfg.Notify.OpenCode.Channels.Slack.Enabled
+	result.OpenCodeWxPusherEnabled = cfgLoadErr == nil && cfg.Notify.OpenCode.Channels.WxPusher.Enabled
 	result.OMPFeishuEnabled = cfgLoadErr == nil && cfg.Notify.OMP.Channels.Feishu.Enabled
 	result.OMPSystemEnabled = cfgLoadErr == nil && cfg.Notify.OMP.Channels.System.Enabled
 	result.OMPWechatEnabled = cfgLoadErr == nil && cfg.Notify.OMP.Channels.Wechat.Enabled
@@ -418,6 +433,7 @@ func (s *Service) Run() (*DiagnosticsResult, error) {
 	result.OMPBarkEnabled = cfgLoadErr == nil && cfg.Notify.OMP.Channels.Bark.Enabled
 	result.OMPNtfyEnabled = cfgLoadErr == nil && cfg.Notify.OMP.Channels.Ntfy.Enabled
 	result.OMPSlackEnabled = cfgLoadErr == nil && cfg.Notify.OMP.Channels.Slack.Enabled
+	result.OMPWxPusherEnabled = cfgLoadErr == nil && cfg.Notify.OMP.Channels.WxPusher.Enabled
 	result.DSHFeishuEnabled = cfgLoadErr == nil && cfg.Notify.DSH.Channels.Feishu.Enabled
 	result.DSHSystemEnabled = cfgLoadErr == nil && cfg.Notify.DSH.Channels.System.Enabled
 	result.DSHWechatEnabled = cfgLoadErr == nil && cfg.Notify.DSH.Channels.Wechat.Enabled
@@ -426,6 +442,7 @@ func (s *Service) Run() (*DiagnosticsResult, error) {
 	result.DSHBarkEnabled = cfgLoadErr == nil && cfg.Notify.DSH.Channels.Bark.Enabled
 	result.DSHNtfyEnabled = cfgLoadErr == nil && cfg.Notify.DSH.Channels.Ntfy.Enabled
 	result.DSHSlackEnabled = cfgLoadErr == nil && cfg.Notify.DSH.Channels.Slack.Enabled
+	result.DSHWxPusherEnabled = cfgLoadErr == nil && cfg.Notify.DSH.Channels.WxPusher.Enabled
 	result.AntigravityFeishuEnabled = cfgLoadErr == nil && cfg.Notify.Antigravity.Channels.Feishu.Enabled
 	result.AntigravitySystemEnabled = cfgLoadErr == nil && cfg.Notify.Antigravity.Channels.System.Enabled
 	result.AntigravityWechatEnabled = cfgLoadErr == nil && cfg.Notify.Antigravity.Channels.Wechat.Enabled
@@ -434,6 +451,7 @@ func (s *Service) Run() (*DiagnosticsResult, error) {
 	result.AntigravityBarkEnabled = cfgLoadErr == nil && cfg.Notify.Antigravity.Channels.Bark.Enabled
 	result.AntigravityNtfyEnabled = cfgLoadErr == nil && cfg.Notify.Antigravity.Channels.Ntfy.Enabled
 	result.AntigravitySlackEnabled = cfgLoadErr == nil && cfg.Notify.Antigravity.Channels.Slack.Enabled
+	result.AntigravityWxPusherEnabled = cfgLoadErr == nil && cfg.Notify.Antigravity.Channels.WxPusher.Enabled
 
 	// Per-agent effective system focus precision, read fresh from the
 	// AGENT_NOTIFY_FOCUS_PRECISION environment variable.
@@ -596,7 +614,7 @@ func (s *Service) Print(output OutputWriter, result *DiagnosticsResult) {
 	output.Writef(i18n.T("doctor.channel_sep") + "\n")
 	output.Writef(i18n.T("doctor.channel_header") + "\n")
 	output.Writef(i18n.T("doctor.channel_sep") + "\n")
-	// Columns: Feishu | System | WeChat | WeCom | DingTalk | Bark | Ntfy | Slack
+	// Columns: Feishu | System | WeChat | WeCom | DingTalk | Bark | Ntfy | Slack | WxPusher
 	channelRow := i18n.T("view.row_format") + "\n"
 	output.Writef(channelRow, "Claude Code",
 		boolIcon(result.ClaudeFeishuEnabled),
@@ -607,6 +625,7 @@ func (s *Service) Print(output OutputWriter, result *DiagnosticsResult) {
 		boolIcon(result.ClaudeBarkEnabled),
 		boolIcon(result.ClaudeNtfyEnabled),
 		boolIcon(result.ClaudeSlackEnabled),
+		boolIcon(result.ClaudeWxPusherEnabled),
 	)
 	output.Writef(channelRow, "Codex",
 		boolIcon(result.CodexFeishuEnabled),
@@ -617,6 +636,7 @@ func (s *Service) Print(output OutputWriter, result *DiagnosticsResult) {
 		boolIcon(result.CodexBarkEnabled),
 		boolIcon(result.CodexNtfyEnabled),
 		boolIcon(result.CodexSlackEnabled),
+		boolIcon(result.CodexWxPusherEnabled),
 	)
 	output.Writef(channelRow, "ZCode",
 		boolIcon(result.ZcodeFeishuEnabled),
@@ -627,6 +647,7 @@ func (s *Service) Print(output OutputWriter, result *DiagnosticsResult) {
 		boolIcon(result.ZcodeBarkEnabled),
 		boolIcon(result.ZcodeNtfyEnabled),
 		boolIcon(result.ZcodeSlackEnabled),
+		boolIcon(result.ZcodeWxPusherEnabled),
 	)
 	output.Writef(channelRow, "Grok",
 		boolIcon(result.GrokFeishuEnabled),
@@ -637,6 +658,7 @@ func (s *Service) Print(output OutputWriter, result *DiagnosticsResult) {
 		boolIcon(result.GrokBarkEnabled),
 		boolIcon(result.GrokNtfyEnabled),
 		boolIcon(result.GrokSlackEnabled),
+		boolIcon(result.GrokWxPusherEnabled),
 	)
 	output.Writef(channelRow, "Droid",
 		boolIcon(result.DroidFeishuEnabled),
@@ -647,6 +669,7 @@ func (s *Service) Print(output OutputWriter, result *DiagnosticsResult) {
 		boolIcon(result.DroidBarkEnabled),
 		boolIcon(result.DroidNtfyEnabled),
 		boolIcon(result.DroidSlackEnabled),
+		boolIcon(result.DroidWxPusherEnabled),
 	)
 	output.Writef(channelRow, "OpenCode",
 		boolIcon(result.OpenCodeFeishuEnabled),
@@ -657,6 +680,7 @@ func (s *Service) Print(output OutputWriter, result *DiagnosticsResult) {
 		boolIcon(result.OpenCodeBarkEnabled),
 		boolIcon(result.OpenCodeNtfyEnabled),
 		boolIcon(result.OpenCodeSlackEnabled),
+		boolIcon(result.OpenCodeWxPusherEnabled),
 	)
 	output.Writef(channelRow, "OMP",
 		boolIcon(result.OMPFeishuEnabled),
@@ -667,6 +691,7 @@ func (s *Service) Print(output OutputWriter, result *DiagnosticsResult) {
 		boolIcon(result.OMPBarkEnabled),
 		boolIcon(result.OMPNtfyEnabled),
 		boolIcon(result.OMPSlackEnabled),
+		boolIcon(result.OMPWxPusherEnabled),
 	)
 	output.Writef(channelRow, "DSH",
 		boolIcon(result.DSHFeishuEnabled),
@@ -677,6 +702,7 @@ func (s *Service) Print(output OutputWriter, result *DiagnosticsResult) {
 		boolIcon(result.DSHBarkEnabled),
 		boolIcon(result.DSHNtfyEnabled),
 		boolIcon(result.DSHSlackEnabled),
+		boolIcon(result.DSHWxPusherEnabled),
 	)
 	output.Writef(channelRow, "Antigravity",
 		boolIcon(result.AntigravityFeishuEnabled),
@@ -687,6 +713,7 @@ func (s *Service) Print(output OutputWriter, result *DiagnosticsResult) {
 		boolIcon(result.AntigravityBarkEnabled),
 		boolIcon(result.AntigravityNtfyEnabled),
 		boolIcon(result.AntigravitySlackEnabled),
+		boolIcon(result.AntigravityWxPusherEnabled),
 	)
 	output.Writef(i18n.T("doctor.channel_sep") + "\n")
 	output.Writef("\n")
